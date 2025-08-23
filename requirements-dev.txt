@@ -1,0 +1,21 @@
+# Development dependencies for VoiceBot
+# Install with: pip install -r requirements-dev.txt
+
+# Include production requirements
+-r requirements.txt
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# Code quality
+black>=23.7.0
+ruff>=0.0.280
+mypy>=1.5.0
+types-requests>=2.31.0
+pre-commit>=3.3.0
+
+# Optional: Whisper.cpp support
+whisper-cpp-python>=0.2.0

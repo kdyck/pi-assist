@@ -1,0 +1,71 @@
+[Unit]
+Description=VoiceBot - Raspberry Pi Voice Assistant
+Documentation=https://github.com/username/pi-assist
+After=network.target sound.target bluetooth.target pulseaudio.service
+Wants=network.target sound.target bluetooth.target
+RequiresMountsFor=/opt/voicebot
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/opt/voicebot
+Environment=PATH=/opt/voicebot/venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONPATH=/opt/voicebot/src
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/voicebot/venv/bin/python -m voicebot.main run --config /etc/voicebot
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStartSec=60
+TimeoutStopSec=30
+Restart=always
+RestartSec=5
+StartLimitInterval=60s
+StartLimitBurst=3
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=voicebot
+
+# Security settings (restrictive but functional for audio/bluetooth)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/voicebot /var/log/voicebot /etc/voicebot /tmp /var/lib/voicebot
+ReadOnlyPaths=/usr/share/alsa /usr/share/pulseaudio
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+PrivateDevices=false  # Need access to audio devices
+ProtectHostname=true
+ProtectClock=true
+ProtectKernelLogs=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_BLUETOOTH
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+MemoryMax=1G
+CPUQuota=80%
+
+# Audio and Bluetooth access
+SupplementaryGroups=audio pulse-access bluetooth dialout
+PAMName=login
+
+# Environment variables for audio/bluetooth
+Environment="XDG_RUNTIME_DIR=/run/user/1000"
+Environment="PULSE_RUNTIME_PATH=/run/user/1000/pulse"
+
+[Install]
+WantedBy=multi-user.target
+Also=bluetooth.target pulseaudio.service

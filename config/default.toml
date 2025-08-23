@@ -1,0 +1,108 @@
+# Default configuration for VoiceBot
+# This file contains the default settings that work for most Raspberry Pi setups
+# Create config/local.toml to override these settings
+
+[audio]
+# Audio input settings (microphone)
+input_device_name = null  # Auto-detect USB microphone
+input_device_index = null  # Use first available input device
+input_channels = 1
+input_sample_rate = 16000
+input_chunk_size = 1024
+input_gain = 1.0
+
+# Audio output settings (speaker)
+output_device_name = null  # Auto-detect speaker
+output_device_index = null  # Use first available output device
+output_channels = 1
+output_sample_rate = 22050
+output_volume = 0.8
+
+# Bluetooth settings
+bluetooth_enabled = true
+bluetooth_mac_address = null  # Auto-discover
+bluetooth_reconnect_attempts = 3
+bluetooth_reconnect_delay = 2.0
+
+# Audio processing
+normalize_audio = true
+noise_reduction = true
+
+[wake_word]
+provider = "openwakeword"
+model_path = null  # Auto-download to models directory
+wake_word = "hey_jarvis"
+threshold = 0.5
+keywords = ["hey", "jarvis"]
+chunk_duration = 1.0
+detection_timeout = 30.0
+
+[vad]
+enabled = true
+aggressiveness = 2
+frame_duration = 30
+min_speech_duration = 0.5
+max_speech_duration = 10.0
+silence_timeout = 2.0
+pre_speech_buffer = 0.3
+post_speech_buffer = 0.3
+
+[stt]
+provider = "vosk"
+vosk_model_path = null  # Auto-download to models directory
+vosk_model_url = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22.zip"
+whisper_model_path = null
+whisper_model_size = "base.en"
+language = "en-US"
+timeout = 10.0
+
+[chat]
+provider = "openai"  # Change to "llama_cpp" or "echo" as needed
+openai_api_key = null  # Set via OPENAI_API_KEY environment variable
+openai_model = "gpt-3.5-turbo"
+openai_max_tokens = 150
+openai_temperature = 0.7
+llama_endpoint = "http://localhost:8080"
+llama_timeout = 30.0
+max_retries = 3
+retry_delay = 1.0
+system_prompt = "You are a helpful AI assistant running on a Raspberry Pi. Keep responses concise and friendly."
+rate_limit_requests = 10
+rate_limit_window = 60
+
+[tts]
+provider = "piper"
+piper_model_path = null  # Auto-download to models directory
+piper_voice = "en_US-lessac-medium"
+piper_speed = 1.0
+espeak_voice = "en-us"
+espeak_speed = 175
+espeak_pitch = 50
+max_response_length = 500
+timeout = 30.0
+
+[system]
+# Logging
+log_level = "INFO"
+log_file = "/var/log/voicebot/voicebot.log"
+log_rotation = "10 MB"
+log_retention = 7
+
+# Service behavior
+startup_sound = true
+shutdown_sound = true
+status_led_enabled = true
+
+# Performance
+max_concurrent_requests = 1
+circuit_breaker_threshold = 5
+circuit_breaker_timeout = 60.0
+
+# Hotkeys and interaction
+hotkey_enabled = true
+push_to_talk_key = "space"
+mute_key = "m"
+
+# Directories
+models_directory = "./models"
+cache_directory = "./cache"

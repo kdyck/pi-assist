@@ -1,0 +1,46 @@
+# Local development configuration
+# This file is for testing on your development machine
+
+[audio]
+# Auto-detect local audio devices
+input_device_name = null   # Will auto-select available microphone
+output_device_name = null  # Will auto-select available speakers
+bluetooth_enabled = false  # Disable Bluetooth for local testing
+input_gain = 1.2          # May need higher gain on some dev machines
+output_volume = 0.6       # Lower volume for development
+
+[wake_word]
+provider = "openwakeword"
+wake_word = "hey_jarvis"
+threshold = 0.4           # Slightly more sensitive for testing
+detection_timeout = 15.0  # Shorter timeout for dev
+
+[vad]
+enabled = true
+aggressiveness = 1        # Less aggressive for dev environment
+silence_timeout = 1.5    # Shorter timeout
+min_speech_duration = 0.3
+
+[stt]
+provider = "vosk"         # Vosk works well for local testing
+language = "en-US"
+timeout = 8.0
+
+[chat]
+provider = "echo"         # Start with echo backend for testing
+# To test with OpenAI, set OPENAI_API_KEY in .env
+# provider = "openai"
+system_prompt = "You are a helpful assistant running on a development machine."
+
+[tts]
+provider = "espeak"       # eSpeak is easier to set up locally
+espeak_voice = "en-us"
+espeak_speed = 160        # Slightly slower for development
+espeak_pitch = 45
+
+[system]
+log_level = "DEBUG"       # More verbose logging for development
+startup_sound = false     # Disable startup sound for testing
+shutdown_sound = false
+models_directory = "./models"
+cache_directory = "./cache"
